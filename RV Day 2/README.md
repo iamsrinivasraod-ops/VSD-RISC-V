@@ -50,22 +50,24 @@ A **doubleword** is 64 bits (8 bytes) in RV64. The `ld` and `sd`
 instructions load and store 64-bit values. RV32I does not provide these
 RV64 doubleword instructions.
 
-### Integer registers and ABI names
+### **Integer Registers and ABI Names**
 
-  Register   ABI name        Main role
-  ---------- --------------- ---------------------------------------
-  x0         `zero`          Constant zero
-  x1         `ra`            Return address
-  x2         `sp`            Stack pointer
-  x3--x4     `gp`, `tp`      Global and thread pointers
-  x5--x7     `t0–t2`         Temporaries
-  x8--x9     `s0/fp`, `s1`   Saved registers
-  x10--x17   `a0–a7`         Arguments; `a0–a1` also return values
-  x18--x27   `s2–s11`        Saved registers
-  x28--x31   `t3–t6`         Temporaries
+| Register  | ABI Name      | Main Role                                           |
+| --------- | ------------- | --------------------------------------------------- |
+| `x0`      | `zero`        | Constant zero                                       |
+| `x1`      | `ra`          | Return address                                      |
+| `x2`      | `sp`          | Stack pointer                                       |
+| `x3–x4`   | `gp`, `tp`    | Global and thread pointers                          |
+| `x5–x7`   | `t0–t2`       | Temporary registers                                 |
+| `x8–x9`   | `s0/fp`, `s1` | Saved registers                                     |
+| `x10–x17` | `a0–a7`       | Argument registers; `a0–a1` also hold return values |
+| `x18–x27` | `s2–s11`      | Saved registers                                     |
+| `x28–x31` | `t3–t6`       | Temporary registers                                 |
 
-The first eight integer arguments are normally passed in `a0`--`a7`.
-Integer return values are placed in `a0` and, when required, `a1`.
+**Argument and Return Conventions:**
+
+- The first eight integer arguments are normally passed through `a0–a7`.
+- Integer return values are placed in `a0` and, when required, `a1`.
 
 ![RV64 register width and register array](images/instruct.png)
 
@@ -129,13 +131,15 @@ selected ABI.*
 
 A program commonly uses these memory regions:
 
-  Region   Purpose
-  -------- -----------------------------------------------------------
-  Text     Executable instructions
-  Data     Initialised global and static variables
-  BSS      Zero-initialised or uninitialised global/static variables
-  Heap     Dynamically allocated memory
-  Stack    Function calls, saved registers and local storage
+### **Program Memory Layout**
+
+| Region    | Purpose                                                                 |
+| --------- | ----------------------------------------------------------------------- |
+| **Text**  | Stores executable instructions.                                         |
+| **Data**  | Stores initialized global and static variables.                         |
+| **BSS**   | Stores zero-initialized or uninitialized global and static variables.   |
+| **Heap**  | Used for dynamically allocated memory.                                  |
+| **Stack** | Stores function call information, saved registers, and local variables. |
 
 The RISC-V standard uses **little-endian** memory organisation by
 default in the common RISC-V software environment: the least significant
@@ -184,14 +188,16 @@ immediate values in different bit positions.
 Used for operations involving two source registers and one destination
 register, such as `add`.
 
-  Field      Bits
-  ---------- --------
-  `funct7`   31--25
-  `rs2`      24--20
-  `rs1`      19--15
-  `funct3`   14--12
-  `rd`       11--7
-  `opcode`   6--0
+### **R-Type Instruction Format**
+
+| Field    | Bit Positions |
+| -------- | ------------- |
+| `funct7` | 31–25         |
+| `rs2`    | 24–20         |
+| `rs1`    | 19–15         |
+| `funct3` | 14–12         |
+| `rd`     | 11–7          |
+| `opcode` | 6–0           |
 
 Example: `add x8, x24, x8`
 
