@@ -416,7 +416,50 @@ The most significant bit indicates the sign in the signed interpretation.
 
 ### Integer Representation — Practical Exercise
 
-![Integer representation and range calculation](images/integer_representation.png)
+## Additional Lab Exercises
+
+### Exercise 1: Finding the Maximum Value of `unsigned long long int`
+
+**C Program:**
+
+```c
+#include <stdio.h>
+#include <math.h>
+
+int main(){
+    unsigned long long int max = (unsigned long long int) (pow(2,64)-1);
+    printf("Highest number represented by unsigned long long int is %llu\n",max);
+    return 0;
+}
+```
+
+### Exercise 2: Finding the Maximum and Minimum Values of `signed long long int`
+
+**C Program:**
+
+```c
+#include <stdio.h>
+#include <math.h>
+
+int main(){
+    long long int max = (long long int)(pow(2,63)-1);
+    long long int min = (long long int)(-pow(2,63));
+
+    printf("Highest positive number represented by signed long long int is %lld\n",max);
+    printf("Highest negative magnitude represented by signed long long int is %lld\n",min);
+
+    return 0;
+}
+```
+
+### Output for both, for 64-bit:
+
+![](images/out.png)
+
+**Key Observation:**
+- `unsigned long long int` represents only non-negative values.
+- `signed long long int` represents both positive and negative values.
+- Both typically occupy 64 bits in the target environment.
 
 ---
 
