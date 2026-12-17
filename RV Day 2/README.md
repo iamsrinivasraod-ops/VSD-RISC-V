@@ -15,24 +15,17 @@ PicoRV32 simulation using Icarus Verilog.
 
 ## 1. ISA, ABI and the Software-to-Hardware Connection
 
+![ABI overview](images/abi.png)
+
 The **Instruction Set Architecture (ISA)** defines the instructions and
 programmer-visible state supported by a processor. The **ABI** defines
 the conventions compiled programs follow when using that ISA.
 
-  -----------------------------------------------------------------------
-  Concept                             Defines
-  ----------------------------------- -----------------------------------
-  ISA                                 Instructions, registers, memory
-                                      operations and execution behaviour
-
-  ABI                                 Function calls, argument/return
-                                      registers, saved registers, stack
-                                      rules and data layout
-
-  RTL                                 The hardware implementation that
-                                      executes the ISA, including
-                                      register-file and memory interfaces
-  -----------------------------------------------------------------------
+| Concept | Defines                                                                                           |
+| ------- | ------------------------------------------------------------------------------------------------- |
+| **ISA** | Instructions, registers, memory operations, and execution behaviour.                              |
+| **ABI** | Function calls, argument and return registers, saved registers, stack rules, and data layout.     |
+| **RTL** | Hardware implementation that executes the ISA, including the register file and memory interfaces. |
 
 The ABI is a software contract, not a separate hardware block. For
 example, the ABI specifies that the first integer arguments are passed
@@ -42,12 +35,6 @@ implements the register file and instructions that read and write those
 registers. Therefore, software can use ABI-defined registers directly
 without a special ABI access mechanism.
 
-**API vs ABI** - **API (Application Programming Interface):**
-Source-level rules for using functions or libraries. - **ABI
-(Application Binary Interface):** Binary-level rules that allow compiled
-functions and modules to work together.
-
-![ABI overview](/images/abi.png)
 
 ### Register width and XLEN
 
@@ -80,7 +67,7 @@ RV64 doubleword instructions.
 The first eight integer arguments are normally passed in `a0`--`a7`.
 Integer return values are placed in `a0` and, when required, `a1`.
 
-![RV64 register width and register array](/images/Screenshot%20(20).png)
+![RV64 register width and register array](images/instruct.png)
 
 ------------------------------------------------------------------------
 
@@ -186,7 +173,7 @@ storing the 64-bit register value into 8 consecutive bytes.
 
 ## 4. RISC-V Instruction Formats: R, I and S Types
 
-![IRS](/images/irs.png)
+![IRS](images/irs.png)
 
 RISC-V instructions are encoded in fixed-width 32-bit instruction words
 in the base integer ISA. Different formats place register fields and
@@ -258,7 +245,7 @@ the result `80` is stored at address `1008`.
 
 ## 5. Converting C Logic into RISC-V Assembly
 
-![abi2c](/rewritec/abi.png)
+![abi2c](images/rewritec.png)
 
 A C program expresses operations at a high level. Assembly makes the
 underlying register operations, branches and memory accesses explicit.
@@ -291,17 +278,72 @@ calculate the sum of natural numbers. The assembly routine uses
 registers for the input limit, loop counter and accumulated result, then
 returns the result in `a0`.
 
-**Spike simulation output**
+### **Exercise 3: Implementing a C Function Using RISC-V Assembly**
 
-``` text
-bbl loader
-Sum of number from 1 to 2 is 3
+This exercise demonstrates how a C program calls an external RISC-V assembly function using the ABI. The assembly function calculates the sum of integers from 1 to 10 and returns the result to the C program.
+
+**1. C Source Code —&#x20;**`1ton_custom.c`
+
+```
+#include <stdio.h>
+
+extern int load(int x, int y);
+
+int main() {
+    int result = 0;
+    int count = 9;
+    result = load(0x0, count+1);
+    printf("Sum of number from 1 to %d is %d\n", count, result);
+
+}
 ```
 
+**2. RISC-V Assembly Code —&#x20;**`load.S`
+
+```
+.section .text
+.global load
+.type load, @function
+
+load:
+    add  a4, a0, zero    // Initialize sum register a4 with 0x0
+    add  a2, a0, a1      // Store count of 10 in register a2
+    add  a3, a0, zero    // Initialize intermediate sum register a3 by 0
+
+loop:
+    add  a4, a3, a4      // Incremental addition
+    addi a3, a3, 1       // Increment intermediate register by 1
+    blt  a3, a2, loop    // If a3 is less than a2, branch to loop
+
+    add  a0, a4, zero    // Store final result in a0 for the C program
+    ret
+```
+
+**3. Expected Output**
+
+```
+Sum of number from 1 to 9 is 55
+```
+
+**Key Concepts Demonstrated:**
+
+- `extern` declaration to link a C function with assembly.
+- ABI-based argument passing through `a0` and `a1`.
+- Returning the function result through `a0`.
+- RISC-V arithmetic and branching instructions: `add`, `addi`, and `blt`.
+- Interoperability between C and RISC-V assembly.
+
+**Note:** The assembly code calculates the sum from 1 to 10 because `count + 1` is passed as the second argument.
+
+**Spike simulation output**
+
 ![ABI C and assembly program simulation
-output](/images/out.png)
+output](images/ldout.png)
 
 **Generated assembly disassembly**
+
+![ABI C and assembly program simulation
+output](images/dissa.png)
 
 The disassembly was examined to identify the loop operations and ABI
 return behaviour.
@@ -310,13 +352,6 @@ return behaviour.
 -   `addi` --- immediate arithmetic, including counter updates.
 -   `blt` --- conditional branch.
 -   `ret` --- return to the caller (assembler pseudoinstruction).
-
-![ABI assembly disassembly](/images/MOD2_ABI_Assembly.png)
-
-**Assembly source and instruction analysis**
-
-![Assembly source and instruction operation
-analysis](/images/MOD2_ASSEMBLY.png)
 
 ------------------------------------------------------------------------
 
@@ -359,9 +394,6 @@ Memory activity and result verification
 -   **Testbench:** Observes CPU activity, including instruction fetches
     and memory transactions.
 
-![PicoRV32 CPU simulation log showing instruction fetches and memory
-transactions](/images/MOD2_CPU.png)
-
 ------------------------------------------------------------------------
 
 ## 7. RV32I Firmware Compilation and CPU Verification
@@ -383,9 +415,6 @@ the simulated CPU.
 
 The generated ELF was identified as a 32-bit little-endian RISC-V
 executable.
-
-![RV32I firmware compilation and ELF
-inspection](/images/MOD2_RISCV_COMP.png)
 
 ### Machine-code preparation
 
@@ -409,9 +438,6 @@ The program calculates the sum from 1 to 9.
 C PROGRAM: Sum from 1 to 9 = 45
 PASS: RISC-V CPU verification successful
 ```
-
-![Final RV32 CPU simulation output showing sum 45 and
-PASS](/images/MOD2_RV_CPU.png)
 
 ------------------------------------------------------------------------
 
