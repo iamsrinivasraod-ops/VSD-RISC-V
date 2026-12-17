@@ -9,6 +9,9 @@ The practical sessions connect high-level C programming with low-level RISC-V as
 
 ## 1. Understanding the RISC-V ISA
 
+### Basics
+![Image Description](images/basics.png)
+
 RISC-V (Reduced Instruction Set Computer – Five) is an open-standard Instruction Set Architecture designed around a modular instruction set.
 
 An ISA defines the instructions a processor can execute, its programmer-visible registers, data types, memory operations and control-flow behaviour.
@@ -44,6 +47,9 @@ The base integer ISA provides instructions for several fundamental operations.
 | Comparison | `slt`, `slti` | Set less than |
 
 *Note: `ld` and `sd` are available in RV64I, whereas RV32I uses word-sized load and store operations.*
+
+Example: `addi` instruction
+![addi](images/addi.png)
 
 ### 1.3 Basic Assembly Example
 
@@ -357,21 +363,17 @@ The task is to calculate the sum of the first `N` natural numbers.
 6. Execute the RISC-V binary using Spike.
 7. Compare the native and simulated execution results.
 
-### C Source Code
+### C Source Code and Output
 
-![C program to calculate the sum of natural numbers](images/sum_c_code.png)
-
-### Native Program Output
-
-![Native GCC execution output](images/sum_c_output.png)
+![C program to calculate the sum of natural numbers](images/sum1ton.png)
 
 ### Generated RISC-V Assembly Instructions
 
-![RISC-V disassembly of the sum program](images/sum_riscv_instructions.png)
+![RISC-V disassembly of the sum program](images/mainints.png)
 
 ### RISC-V Execution Output
 
-![Spike execution output](images/sum_riscv_output.png)
+![Spike execution output](images/gccvsriscv.png)
 
 This exercise demonstrates how a high-level C program is translated into architecture-specific instructions and executed by a RISC-V processor simulator.
 
@@ -422,27 +424,10 @@ The most significant bit indicates the sign in the signed interpretation.
 
 The following screenshots document the remaining workshop activities, experiments and execution results.
 
-### RISC-V ISA and Instruction Set
-
-![RISC-V ISA notes](images/mod1_instructions.png)
-
-### Integer Representation
-
-![Integer representation exercise](images/mod1_int.png)
-
 ### Spike Debugging
 
-![Spike debugging session](images/mod1_Debugging.png)
+![Spike debugging session](images/debugging.png)
 
-### Additional Lab Sessions
-
-![Additional lab session 1](images/Screenshot%20(16).png)
-
-![Additional lab session 2](images/Screenshot%20(17).png)
-
-![Additional lab session 3](images/Screenshot%20(18).png)
-
----
 
 ## 10. Learning Outcomes
 
