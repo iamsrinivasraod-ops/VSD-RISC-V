@@ -154,10 +154,10 @@ The first digit is 2. Therefore, input data must be accepted **every cycle**. Th
 ### 6. Waveform and diagram screenshot.
 
 **Waveform screenshot:**
-[Makerchip waveform](images/waveform.png)
+[Makerchip waveform](tlwaveform.png)
 
 **Diagram screenshot:**
-[Makerchip diagram](images/diagram.png)
+[Makerchip diagram](diagram.png)
 
 ### 7. Conclusion
 
